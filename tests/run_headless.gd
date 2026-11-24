@@ -4,7 +4,9 @@ const SimulationScript := preload("res://game/simulation/club_simulation.gd")
 const ActorScript := preload("res://game/simulation/actor_state.gd")
 const CommandScript := preload("res://game/simulation/sim_command.gd")
 const MockSourceScript := preload("res://integrations/mock/mock_event_source.gd")
-const CharacterViewScript := preload("res://game/characters/character_view.gd")
+const CharacterRigScene: PackedScene = preload("res://game/characters/character_rig.tscn")
+const CharacterPreviewScene: PackedScene = preload("res://game/characters/preview/character_preview.tscn")
+const MotionLibrary: AnimationLibrary = preload("res://game/characters/animations/club_motions.tres")
 
 var _failures: Array[String] = []
 var _checks := 0
@@ -14,6 +16,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	await _test_reusable_animation_library()
+	_test_gameplay_has_no_evidence_writes()
 	_test_seeded_autonomous_social_sequence()
 	_test_personality_and_need_scores()
 	_test_unavailable_activity_fallback()
@@ -23,7 +26,7 @@ func _run() -> void:
 	_test_bounded_command_processing()
 	_test_navigation_and_ownership_invariants()
 	if _failures.is_empty():
-		print("PASS: %d native assertions across 9 bounded test groups." % _checks)
+		print("PASS: %d native assertions across 10 bounded test groups." % _checks)
 		quit(0)
 		return
 	for failure: String in _failures:
@@ -32,16 +35,32 @@ func _run() -> void:
 	quit(1)
 
 func _test_reusable_animation_library() -> void:
-	var satin: CharacterView = CharacterViewScript.new()
+	var satin: CharacterView = CharacterRigScene.instantiate() as CharacterView
 	root.add_child(satin)
-	var cobalt: CharacterView = CharacterViewScript.new()
+	var cobalt: CharacterView = CharacterRigScene.instantiate() as CharacterView
 	root.add_child(cobalt)
 	await process_frame
-	satin.set_appearance("look_satin")
-	cobalt.set_appearance("look_cobalt")
+	satin.set_appearance(&"look_satin")
+	cobalt.set_appearance(&"look_cobalt")
 	var player := satin.get_node("AnimationPlayer") as AnimationPlayer
 	var second_player := cobalt.get_node("AnimationPlayer") as AnimationPlayer
 	_check(player != null and second_player != null, "Both character appearances have an AnimationPlayer.")
+	_check(satin.get_appearance_resource().art_scene.resource_path.ends_with("look_satin_art.tscn"), "Satin uses its editable authored scene.")
+	_check(cobalt.get_appearance_resource().art_scene.resource_path.ends_with("look_cobalt_art.tscn"), "Cobalt uses its distinct editable authored scene.")
+	_check(satin.get_appearance_resource().age_label.begins_with("Adult") and cobalt.get_appearance_resource().age_label.begins_with("Adult"), "Both reusable appearance resources explicitly identify adult characters.")
+	_check(satin.get_art_root() != cobalt.get_art_root(), "Appearance instances create separate editable art nodes.")
+	_check((satin.get_art_root().get_node("Torso") as Node2D).scale != (cobalt.get_art_root().get_node("Torso") as Node2D).scale, "Appearance resources preserve distinct body proportions.")
+	for character: CharacterView in [satin, cobalt]:
+		for part_name: String in ["LegL", "LegR", "Torso", "ArmL", "ArmR", "Head"]:
+			var part := character.get_art_root().get_node_or_null(part_name) as Node2D
+			_check(part != null, "%s rig provides the %s pivot." % [character.appearance_key, part_name])
+			if part == null:
+				continue
+			for facing_name: String in ["Front", "Side", "Back"]:
+				_check(part.get_node_or_null(facing_name) != null, "%s %s pivot provides %s art." % [character.appearance_key, part_name, facing_name])
+		_check((character.get_node("FootOrigin") as Marker2D).position == Vector2.ZERO, "%s rig keeps its foot origin at the shared local anchor." % character.appearance_key)
+		_check(character.get_art_root().position == Vector2.ZERO, "%s artwork remains a local visual transform under the actor root." % character.appearance_key)
+	_check(player.get_animation_library(&"") == second_player.get_animation_library(&""), "Each character references the same external motion library resource.")
 	for clip: String in ["idle", "walk", "dance_side_step", "dance_shoulder_pop", "dance_arm_wave", "dance_micro_turn", "cheer"]:
 		_check(player.has_animation(clip) and second_player.has_animation(clip), "Both appearances share the reusable %s clip." % clip)
 	for clip: String in ["dance_side_step", "dance_shoulder_pop", "dance_arm_wave", "dance_micro_turn"]:
@@ -55,13 +74,76 @@ func _test_reusable_animation_library() -> void:
 			if path.contains("Torso"):
 				has_body_track = true
 		_check(moving_limb_tracks >= 4 and has_body_track, "%s animates separate limbs and torso poses." % clip)
-	player.play("dance_shoulder_pop")
-	await create_timer(0.32).timeout
-	var arm_l := satin.get_node("Visual/ArmL") as Node2D
-	var arm_r := satin.get_node("Visual/ArmR") as Node2D
+	_check(_maximum_absolute_track_value(player.get_animation(&"dance_arm_wave"), "ArmL") > 2.0, "Arm wave has an overhead reach pose distinct from smaller shoulder accents.")
+	_check(_maximum_absolute_track_value(player.get_animation(&"cheer"), "ArmL") > 1.8 and _maximum_absolute_track_value(player.get_animation(&"cheer"), "ArmR") > 1.8, "Cheer raises both arms into its own celebratory silhouette.")
+	_check(_maximum_absolute_track_value(player.get_animation(&"dance_micro_turn"), "Torso") > 0.45, "Micro-turn has a distinct torso turn key pose.")
+	satin.play_animation(&"dance_shoulder_pop", true)
+	await create_timer(0.35).timeout
+	var arm_l := satin.get_art_root().get_node("ArmL") as Node2D
+	var arm_r := satin.get_art_root().get_node("ArmR") as Node2D
 	_check(not is_zero_approx(arm_l.rotation) or not is_zero_approx(arm_r.rotation), "AnimationPlayer applies visible limb rotations at runtime.")
+	cobalt.play_animation(&"dance_arm_wave", true)
+	_check(player.current_animation != second_player.current_animation, "Character instances have independent animation playback state.")
+	satin.play_animation(&"idle", true)
+	await create_timer(0.12).timeout
+	_check(absf(arm_l.rotation) < 0.1 and absf(arm_r.rotation) < 0.1, "Changing clips resets the previous pose before idle playback.")
+	_check(CharacterView.direction_from_delta(Vector2(10, 0)) == &"right", "Positive horizontal movement selects the right-facing art.")
+	_check(CharacterView.direction_from_delta(Vector2(-10, 0)) == &"left", "Negative horizontal movement selects the mirrored left-facing art.")
+	_check(CharacterView.direction_from_delta(Vector2(0, -10)) == &"back", "Upstage movement selects back-facing art.")
+	_check(CharacterView.direction_from_delta(Vector2(0, 10)) == &"front", "Downstage movement selects front-facing art.")
+	for facing: StringName in [&"front", &"right", &"back", &"left"]:
+		satin.set_facing_direction(facing)
+		var expected_group := "Back" if facing == &"back" else "Side" if facing in [&"left", &"right"] else "Front"
+		for part_name: String in ["LegL", "LegR", "Torso", "ArmL", "ArmR", "Head"]:
+			var part := satin.get_art_root().get_node(part_name) as Node2D
+			var visible_groups := 0
+			for group_name: String in ["Front", "Side", "Back"]:
+				var group := part.get_node(group_name) as Node2D
+				if group.visible:
+					visible_groups += 1
+			_check((part.get_node(expected_group) as Node2D).visible and visible_groups == 1, "%s view selects exactly one group on %s." % [facing, part_name])
+		_check((satin.get_art_root().scale.x == -1.0) == (facing == &"left"), "%s view uses the intended profile orientation." % facing)
+	_check(not satin.set_facing_direction(&"diagonal") and satin.current_facing == &"left", "Unsupported facings fail closed without changing the selected view.")
+	var retained_art := satin.get_art_root()
+	_check(not satin.set_appearance(&"unknown") and satin.get_art_root() == retained_art, "A missing appearance reports an error without destroying the working resource.")
+	satin.play_animation(&"dance_arm_wave", true)
+	await create_timer(0.32).timeout
+	_check(arm_l.rotation < -1.5, "Arm-wave playback reaches its overhead key pose at runtime.")
+	_check(satin.play_animation(&"missing_clip") and satin.current_animation == &"idle", "A missing clip fails back to the shared idle resource.")
+	await create_timer(0.12).timeout
+	_check(absf(arm_l.rotation) < 0.1 and absf(arm_r.rotation) < 0.1, "Missing-clip fallback clears the previous dance pose.")
+	cobalt.play_animation(&"cheer", true)
+	await create_timer(0.32).timeout
+	var cobalt_arm_l := cobalt.get_art_root().get_node("ArmL") as Node2D
+	var cobalt_arm_r := cobalt.get_art_root().get_node("ArmR") as Node2D
+	_check(absf(cobalt_arm_l.rotation) > 1.6 and absf(cobalt_arm_r.rotation) > 1.6, "Cheer playback raises both arms at runtime.")
+	_check(MotionLibrary.has_animation(&"RESET"), "Shared animation library includes a pose reset clip.")
+	var preview := CharacterPreviewScene.instantiate() as CharacterPreview
+	root.add_child(preview)
+	await process_frame
+	preview.set_appearance_mode(1)
+	preview.apply_preview(&"cheer", &"back", 1.3, true, true)
+	_check(preview.satin_character.visible and not preview.cobalt_character.visible, "The preview can isolate either production appearance.")
+	_check(preview.satin_character.current_animation == &"cheer" and preview.satin_character.current_facing == &"back", "The preview selects production animation and direction on the real rig.")
+	_check(is_equal_approx(preview.satin_character.get_animation_player().speed_scale, 1.3), "Preview speed control reaches the production AnimationPlayer.")
+	_check(preview.satin_character.get_node("AnchorGuide").visible and preview.satin_character.get_node("LayerOrderDebug").visible, "Preview controls expose foot and layering guides.")
+	preview.queue_free()
 	satin.queue_free()
 	cobalt.queue_free()
+
+func _test_gameplay_has_no_evidence_writes() -> void:
+	var source := FileAccess.get_file_as_string("res://game/main/main.gd")
+	_check(not source.contains("res://evidence") and not source.contains("save_png"), "Ordinary gameplay cannot write fixed-path evidence captures.")
+	_check(not source.contains("FileAccess.WRITE") and not source.contains("DirAccess.make_dir"), "Ordinary gameplay does not create or overwrite QA output files.")
+
+func _maximum_absolute_track_value(animation: Animation, path_fragment: String) -> float:
+	var maximum := 0.0
+	for track_index: int in range(animation.get_track_count()):
+		if not str(animation.track_get_path(track_index)).contains(path_fragment):
+			continue
+		for key_index: int in range(animation.track_get_key_count(track_index)):
+			maximum = maxf(maximum, absf(float(animation.track_get_key_value(track_index, key_index))))
+	return maximum
 
 func _check(condition: bool, message: String) -> void:
 	_checks += 1

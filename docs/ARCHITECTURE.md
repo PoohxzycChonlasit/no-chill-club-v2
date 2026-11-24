@@ -10,7 +10,7 @@ flowchart LR
   Sim -->|typed outcomes + trace| State
   State --> Renderer[WorldRenderer]
   Renderer --> Room[Modular room art]
-  Renderer --> Actors[Reusable actor views + AnimationPlayer]
+  Renderer --> Actors[CharacterRig scenes + shared AnimationLibrary]
 ```
 
 `ClubSimulation` is the sole gameplay writer. It owns the fixed-step update,
@@ -29,12 +29,17 @@ per-step budget and a capped queue.
 
 - `game/simulation`: world state, actor model, decisions, navigation, command
   processing, activity lifecycle, and event outcomes.
-- `game/characters` and `game/presentation`: read-only presentation and
-  reusable AnimationPlayer motion.
+- `game/characters` and `game/presentation`: read-only presentation, editable
+  appearance scenes, production rigs, and a shared external AnimationLibrary.
 - `game/world`: separate floor and furnishing modules; gameplay spots are
   declared in content data, not baked into a room bitmap.
 - `integrations/mock`: the only event-source adapter in this mission.
 - `tests`: native headless assertions, separate from runtime gameplay.
+
+The production gameplay scene never writes screenshots, traces, or runtime
+reports. The explicitly invoked native QA scenario creates a unique directory
+under `evidence/runs/` and owns its captures and logs. This prevents ordinary
+play from rewriting fixed project evidence paths.
 
 ## Pinned toolchain
 

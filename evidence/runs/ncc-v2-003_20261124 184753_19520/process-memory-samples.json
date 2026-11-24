@@ -1,0 +1,811 @@
+{
+  "measured_process": "Godot_v4.7.2-stable_win64.exe",
+  "engine_pid": 19520,
+  "launcher_pid": 26792,
+  "launcher_exit_code": 0,
+  "sampling_interval_ms": 250,
+  "sample_count": 113,
+  "working_set_bytes": {
+    "average": 199345107,
+    "minimum": 57167872,
+    "maximum": 213839872
+  },
+  "private_bytes": {
+    "average": 189663939,
+    "minimum": 26550272,
+    "maximum": 206213120
+  },
+  "samples": [
+    {
+      "utc": "2026-11-24T11:47:52.4217108Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 57167872,
+      "private_bytes": 26550272
+    },
+    {
+      "utc": "2026-11-24T11:47:52.7097900Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 108331008,
+      "private_bytes": 98189312
+    },
+    {
+      "utc": "2026-11-24T11:47:52.9735178Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 102170624,
+      "private_bytes": 96862208
+    },
+    {
+      "utc": "2026-11-24T11:47:53.2390541Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 153899008,
+      "private_bytes": 128307200
+    },
+    {
+      "utc": "2026-11-24T11:47:53.5050637Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 188051456,
+      "private_bytes": 171425792
+    },
+    {
+      "utc": "2026-11-24T11:47:53.7682647Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 188137472,
+      "private_bytes": 171425792
+    },
+    {
+      "utc": "2026-11-24T11:47:54.0347748Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 188264448,
+      "private_bytes": 171556864
+    },
+    {
+      "utc": "2026-11-24T11:47:54.2986739Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 188342272,
+      "private_bytes": 171753472
+    },
+    {
+      "utc": "2026-11-24T11:47:54.5626641Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 188420096,
+      "private_bytes": 171753472
+    },
+    {
+      "utc": "2026-11-24T11:47:54.8299229Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 188674048,
+      "private_bytes": 173985792
+    },
+    {
+      "utc": "2026-11-24T11:47:55.0934475Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 188682240,
+      "private_bytes": 173985792
+    },
+    {
+      "utc": "2026-11-24T11:47:55.3602201Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 188944384,
+      "private_bytes": 174247936
+    },
+    {
+      "utc": "2026-11-24T11:47:55.6236284Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 188948480,
+      "private_bytes": 174247936
+    },
+    {
+      "utc": "2026-11-24T11:47:55.8916737Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 189059072,
+      "private_bytes": 174313472
+    },
+    {
+      "utc": "2026-11-24T11:47:56.1560136Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 189059072,
+      "private_bytes": 174313472
+    },
+    {
+      "utc": "2026-11-24T11:47:56.4204716Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 189059072,
+      "private_bytes": 174313472
+    },
+    {
+      "utc": "2026-11-24T11:47:56.6838380Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 189136896,
+      "private_bytes": 174383104
+    },
+    {
+      "utc": "2026-11-24T11:47:56.9486420Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 189145088,
+      "private_bytes": 174383104
+    },
+    {
+      "utc": "2026-11-24T11:47:57.2124379Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 189145088,
+      "private_bytes": 174383104
+    },
+    {
+      "utc": "2026-11-24T11:47:57.4762334Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 191242240,
+      "private_bytes": 176484352
+    },
+    {
+      "utc": "2026-11-24T11:47:57.7418621Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 191242240,
+      "private_bytes": 176484352
+    },
+    {
+      "utc": "2026-11-24T11:47:58.0080539Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 191246336,
+      "private_bytes": 176484352
+    },
+    {
+      "utc": "2026-11-24T11:47:58.2711226Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 191246336,
+      "private_bytes": 176484352
+    },
+    {
+      "utc": "2026-11-24T11:47:58.5368589Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 191246336,
+      "private_bytes": 176484352
+    },
+    {
+      "utc": "2026-11-24T11:47:58.8024042Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 191246336,
+      "private_bytes": 176484352
+    },
+    {
+      "utc": "2026-11-24T11:47:59.0659267Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 191254528,
+      "private_bytes": 176484352
+    },
+    {
+      "utc": "2026-11-24T11:47:59.3301540Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 191254528,
+      "private_bytes": 176484352
+    },
+    {
+      "utc": "2026-11-24T11:47:59.5950013Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 190324736,
+      "private_bytes": 175554560
+    },
+    {
+      "utc": "2026-11-24T11:47:59.8592521Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 190328832,
+      "private_bytes": 175554560
+    },
+    {
+      "utc": "2026-11-24T11:48:00.1234320Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 190328832,
+      "private_bytes": 175554560
+    },
+    {
+      "utc": "2026-11-24T11:48:00.3871226Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 190332928,
+      "private_bytes": 175554560
+    },
+    {
+      "utc": "2026-11-24T11:48:00.6526511Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 190332928,
+      "private_bytes": 175554560
+    },
+    {
+      "utc": "2026-11-24T11:48:00.9167251Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 190332928,
+      "private_bytes": 175554560
+    },
+    {
+      "utc": "2026-11-24T11:48:01.1789425Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 190332928,
+      "private_bytes": 175554560
+    },
+    {
+      "utc": "2026-11-24T11:48:01.4425714Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 190353408,
+      "private_bytes": 175575040
+    },
+    {
+      "utc": "2026-11-24T11:48:01.7080662Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 190353408,
+      "private_bytes": 175575040
+    },
+    {
+      "utc": "2026-11-24T11:48:01.9759372Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 190357504,
+      "private_bytes": 175575040
+    },
+    {
+      "utc": "2026-11-24T11:48:02.2412563Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 190357504,
+      "private_bytes": 175575040
+    },
+    {
+      "utc": "2026-11-24T11:48:02.5059104Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213299200,
+      "private_bytes": 205750272
+    },
+    {
+      "utc": "2026-11-24T11:48:02.7709320Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213454848,
+      "private_bytes": 205881344
+    },
+    {
+      "utc": "2026-11-24T11:48:03.0342482Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213553152,
+      "private_bytes": 206012416
+    },
+    {
+      "utc": "2026-11-24T11:48:03.2990183Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213540864,
+      "private_bytes": 205996032
+    },
+    {
+      "utc": "2026-11-24T11:48:03.5610522Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213561344,
+      "private_bytes": 205996032
+    },
+    {
+      "utc": "2026-11-24T11:48:03.8242470Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213598208,
+      "private_bytes": 206061568
+    },
+    {
+      "utc": "2026-11-24T11:48:04.0901389Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213622784,
+      "private_bytes": 206061568
+    },
+    {
+      "utc": "2026-11-24T11:48:04.3539342Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213622784,
+      "private_bytes": 206061568
+    },
+    {
+      "utc": "2026-11-24T11:48:04.6171437Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213630976,
+      "private_bytes": 206065664
+    },
+    {
+      "utc": "2026-11-24T11:48:04.8796471Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213630976,
+      "private_bytes": 206065664
+    },
+    {
+      "utc": "2026-11-24T11:48:05.1433583Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213614592,
+      "private_bytes": 206000128
+    },
+    {
+      "utc": "2026-11-24T11:48:05.4102678Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213614592,
+      "private_bytes": 206000128
+    },
+    {
+      "utc": "2026-11-24T11:48:05.6769439Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213622784,
+      "private_bytes": 206000128
+    },
+    {
+      "utc": "2026-11-24T11:48:05.9402243Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213622784,
+      "private_bytes": 206000128
+    },
+    {
+      "utc": "2026-11-24T11:48:06.2044697Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213823488,
+      "private_bytes": 206213120
+    },
+    {
+      "utc": "2026-11-24T11:48:06.4682596Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213823488,
+      "private_bytes": 206213120
+    },
+    {
+      "utc": "2026-11-24T11:48:06.7324446Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213827584,
+      "private_bytes": 206213120
+    },
+    {
+      "utc": "2026-11-24T11:48:06.9983273Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213827584,
+      "private_bytes": 206213120
+    },
+    {
+      "utc": "2026-11-24T11:48:07.2626982Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213827584,
+      "private_bytes": 206213120
+    },
+    {
+      "utc": "2026-11-24T11:48:07.5244221Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213827584,
+      "private_bytes": 206213120
+    },
+    {
+      "utc": "2026-11-24T11:48:07.7914652Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213831680,
+      "private_bytes": 206213120
+    },
+    {
+      "utc": "2026-11-24T11:48:08.0560204Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213839872,
+      "private_bytes": 206213120
+    },
+    {
+      "utc": "2026-11-24T11:48:08.3193520Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213839872,
+      "private_bytes": 206213120
+    },
+    {
+      "utc": "2026-11-24T11:48:08.5866818Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 213839872,
+      "private_bytes": 206213120
+    },
+    {
+      "utc": "2026-11-24T11:48:08.8502392Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205455360,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:09.1136755Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205455360,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:09.3770323Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205455360,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:09.6389216Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205455360,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:09.9058460Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205459456,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:10.1705776Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205459456,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:10.4361571Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205459456,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:10.7012867Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205459456,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:10.9658351Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205463552,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:11.2292103Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205463552,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:11.4924689Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205463552,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:11.7561645Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205463552,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:12.0224911Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205467648,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:12.2859921Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205467648,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:12.5483332Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205467648,
+      "private_bytes": 197812224
+    },
+    {
+      "utc": "2026-11-24T11:48:12.8132201Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206106624,
+      "private_bytes": 198008832
+    },
+    {
+      "utc": "2026-11-24T11:48:13.0805781Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206110720,
+      "private_bytes": 198008832
+    },
+    {
+      "utc": "2026-11-24T11:48:13.3471787Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206114816,
+      "private_bytes": 198008832
+    },
+    {
+      "utc": "2026-11-24T11:48:13.6133941Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206114816,
+      "private_bytes": 198008832
+    },
+    {
+      "utc": "2026-11-24T11:48:13.8785564Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 204627968,
+      "private_bytes": 196501504
+    },
+    {
+      "utc": "2026-11-24T11:48:14.1434473Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206782464,
+      "private_bytes": 203034624
+    },
+    {
+      "utc": "2026-11-24T11:48:14.4093945Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206766080,
+      "private_bytes": 200663040
+    },
+    {
+      "utc": "2026-11-24T11:48:14.6726026Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206766080,
+      "private_bytes": 200658944
+    },
+    {
+      "utc": "2026-11-24T11:48:14.9393395Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206770176,
+      "private_bytes": 200663040
+    },
+    {
+      "utc": "2026-11-24T11:48:15.2036871Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206794752,
+      "private_bytes": 203042816
+    },
+    {
+      "utc": "2026-11-24T11:48:15.4680438Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206774272,
+      "private_bytes": 200658944
+    },
+    {
+      "utc": "2026-11-24T11:48:15.7337487Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206733312,
+      "private_bytes": 200663040
+    },
+    {
+      "utc": "2026-11-24T11:48:15.9978578Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206733312,
+      "private_bytes": 200658944
+    },
+    {
+      "utc": "2026-11-24T11:48:16.2624177Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206721024,
+      "private_bytes": 200466432
+    },
+    {
+      "utc": "2026-11-24T11:48:16.5279933Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 208687104,
+      "private_bytes": 204623872
+    },
+    {
+      "utc": "2026-11-24T11:48:16.7926866Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206786560,
+      "private_bytes": 202842112
+    },
+    {
+      "utc": "2026-11-24T11:48:17.0559653Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206761984,
+      "private_bytes": 200466432
+    },
+    {
+      "utc": "2026-11-24T11:48:17.3191779Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206757888,
+      "private_bytes": 200462336
+    },
+    {
+      "utc": "2026-11-24T11:48:17.5833514Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206725120,
+      "private_bytes": 200466432
+    },
+    {
+      "utc": "2026-11-24T11:48:17.8484557Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206749696,
+      "private_bytes": 200462336
+    },
+    {
+      "utc": "2026-11-24T11:48:18.1111784Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 205705216,
+      "private_bytes": 200462336
+    },
+    {
+      "utc": "2026-11-24T11:48:18.3768251Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206807040,
+      "private_bytes": 202846208
+    },
+    {
+      "utc": "2026-11-24T11:48:18.6422489Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206745600,
+      "private_bytes": 200462336
+    },
+    {
+      "utc": "2026-11-24T11:48:18.9069238Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206745600,
+      "private_bytes": 200466432
+    },
+    {
+      "utc": "2026-11-24T11:48:19.1735737Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206745600,
+      "private_bytes": 200462336
+    },
+    {
+      "utc": "2026-11-24T11:48:19.4383273Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206753792,
+      "private_bytes": 200466432
+    },
+    {
+      "utc": "2026-11-24T11:48:19.7057434Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206786560,
+      "private_bytes": 202846208
+    },
+    {
+      "utc": "2026-11-24T11:48:19.9692688Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206745600,
+      "private_bytes": 200462336
+    },
+    {
+      "utc": "2026-11-24T11:48:20.2325236Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206733312,
+      "private_bytes": 200466432
+    },
+    {
+      "utc": "2026-11-24T11:48:20.4973099Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206749696,
+      "private_bytes": 200462336
+    },
+    {
+      "utc": "2026-11-24T11:48:20.7623642Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206749696,
+      "private_bytes": 200466432
+    },
+    {
+      "utc": "2026-11-24T11:48:21.0298245Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206733312,
+      "private_bytes": 202846208
+    },
+    {
+      "utc": "2026-11-24T11:48:21.2937133Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206827520,
+      "private_bytes": 202838016
+    },
+    {
+      "utc": "2026-11-24T11:48:21.5583142Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206741504,
+      "private_bytes": 200466432
+    },
+    {
+      "utc": "2026-11-24T11:48:21.8243362Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206733312,
+      "private_bytes": 200462336
+    },
+    {
+      "utc": "2026-11-24T11:48:22.0892910Z",
+      "pid": 19520,
+      "process_name": "Godot_v4.7.2-stable_win64.exe",
+      "working_set_bytes": 206741504,
+      "private_bytes": 200466432
+    }
+  ]
+}

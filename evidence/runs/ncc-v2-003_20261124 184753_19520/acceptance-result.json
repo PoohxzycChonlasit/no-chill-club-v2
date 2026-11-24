@@ -1,0 +1,19 @@
+{
+	"errors": [],
+	"evidence_directory": "res://evidence/runs/ncc-v2-003_20261124 184753_19520/",
+	"mission": "NCC-V2-003-CHARACTER-ANIMATION-PIPELINE",
+	"motion_frame_count": 96,
+	"result": "PASS",
+	"screenshots": [
+		"autonomous-portrait.png",
+		"mock-gift-reaction.png",
+		"room-after-interaction.png",
+		"character-contact-sheet-front.png",
+		"direction-front.png",
+		"direction-right.png",
+		"direction-back.png",
+		"direction-left.png",
+		"rig-guides-satin.png",
+		"rig-guides-cobalt.png"
+	]
+}

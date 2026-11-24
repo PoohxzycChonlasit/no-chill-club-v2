@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CharacterAppearance" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/characters/character_appearance.gd" id="1"]
+[ext_resource type="PackedScene" path="res://game/characters/appearances/look_cobalt_art.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+appearance_key = &"look_cobalt"
+display_name = "Cobalt"
+age_label = "Adult · 29+"
+design_note = "Tall narrow silhouette; swept undercut, angular face with glasses, longline teal vest, harness detail and platform boots. Precise, cool-headed performer."
+art_scene = ExtResource("2")

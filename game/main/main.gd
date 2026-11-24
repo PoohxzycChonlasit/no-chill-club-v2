@@ -5,8 +5,6 @@ const ClubSimulationScript := preload("res://game/simulation/club_simulation.gd"
 const MockEventSourceScript := preload("res://integrations/mock/mock_event_source.gd")
 const WorldRendererScript := preload("res://game/presentation/world_renderer.gd")
 
-const EVIDENCE_DIR := "res://evidence"
-const AUTONOMY_CAPTURE_AT := 12.5
 const DEFAULT_SEED := 47472
 
 var simulation: ClubSimulation
@@ -20,19 +18,8 @@ var _owner_panel: PanelContainer
 var _owner_status: Label
 var _trace_view: Label
 var _debug_visible := false
-var _elapsed := 0.0
 var _ui_refresh_accumulator := 0.0
 var _last_command_id := ""
-var _autonomy_capture_saved := false
-var _gift_capture_saved := false
-var _frames := 0
-var _fps_min := 9999.0
-var _fps_max := 0.0
-var _fps_total := 0.0
-var _simulation_cost_total_ms := 0.0
-var _simulation_cost_max_ms := 0.0
-var _screenshot_files: Array[String] = []
-var _world_resets := 0
 
 func _ready() -> void:
 	get_window().title = "No Chill Club V2 Prototype"
@@ -50,36 +37,12 @@ func _ready() -> void:
 	])
 
 func _process(delta: float) -> void:
-	_elapsed += delta
-	var simulation_start := Time.get_ticks_usec()
 	simulation.advance(delta)
-	var cost_ms := float(Time.get_ticks_usec() - simulation_start) / 1000.0
-	_simulation_cost_total_ms += cost_ms
-	_simulation_cost_max_ms = maxf(_simulation_cost_max_ms, cost_ms)
 	world_renderer.sync_from_world()
-	_frames += 1
-	var fps := float(Engine.get_frames_per_second())
-	if fps > 0.0:
-		_fps_min = minf(_fps_min, fps)
-		_fps_max = maxf(_fps_max, fps)
-		_fps_total += fps
 	_ui_refresh_accumulator += delta
 	if _ui_refresh_accumulator >= 0.2:
 		_ui_refresh_accumulator = 0.0
 		_refresh_ui()
-	if not _autonomy_capture_saved and _has_active_autonomous_sequence():
-		_autonomy_capture_saved = true
-		_capture_screenshot("01-autonomous-social-sequence-540x960.png")
-		_save_trace_snapshot("autonomous-sequence-trace.json")
-	if not _autonomy_capture_saved and _elapsed >= AUTONOMY_CAPTURE_AT:
-		_autonomy_capture_saved = true
-		_capture_screenshot("01-autonomous-room-540x960.png")
-		_save_trace_snapshot("autonomous-sequence-trace.json")
-	if not _gift_capture_saved and _has_active_gift_reaction():
-		_gift_capture_saved = true
-		_set_debug_visible(false)
-		_capture_screenshot("02-mock-gift-reaction-540x960.png")
-		_save_trace_snapshot("mock-gift-trace.json")
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
@@ -90,7 +53,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if key.keycode == KEY_ESCAPE:
-		_finalize_and_quit()
+		get_tree().quit()
 		get_viewport().set_input_as_handled()
 		return
 	if not _debug_visible:
@@ -247,7 +210,6 @@ func _track_command(outcome: CommandOutcome) -> void:
 func _reset_world() -> void:
 	simulation.reset(DEFAULT_SEED)
 	mock_source.clear_identity_after_reset()
-	_world_resets += 1
 	_last_command_id = ""
 	if _owner_status != null:
 		_owner_status.text = "Reset complete. Viewer map, queue, and old event history cleared."
@@ -284,109 +246,3 @@ func _refresh_ui() -> void:
 	if _trace_view != null:
 		var first := maxi(0, state.trace.size() - 10)
 		_trace_view.text = "\n".join(state.trace.slice(first))
-
-func _has_active_gift_reaction() -> bool:
-	var host := simulation.world.actor(MockEventSource.HOST_ID)
-	if host == null or host.lifecycle != ActorState.LIFE_ACTIVE or host.current_activity != "gift_performance":
-		return false
-	for record: SimEventRecord in simulation.world.records:
-		if record.actor_id != host.actor_id or record.activity_id != "gift_performance" or record.status != "action_started":
-			continue
-		for actor_id: Variant in simulation.world.actors.keys():
-			var actor := simulation.world.actor(str(actor_id))
-			if actor == null or actor.actor_id == host.actor_id or actor.lifecycle != ActorState.LIFE_ACTIVE:
-				continue
-			if actor.current_activity not in ["cheer", "join_dance"]:
-				continue
-			if actor.decision_reason.contains(host.display_name) and actor.activity_started_at >= record.timestamp:
-				return true
-	return false
-
-func _has_active_autonomous_sequence() -> bool:
-	var performer_active := false
-	var reaction_active := false
-	for actor_id: Variant in simulation.world.actors.keys():
-		var actor := simulation.world.actor(str(actor_id))
-		if actor == null or actor.is_viewer or actor.lifecycle != ActorState.LIFE_ACTIVE:
-			continue
-		if actor.current_activity in ["dance", "gift_performance"]:
-			performer_active = true
-		if actor.current_activity == "cheer" or (actor.current_activity == "join_dance" and actor.decision_reason.contains("nearby performer")):
-			reaction_active = true
-	return performer_active and reaction_active
-
-func _capture_screenshot(file_name: String) -> void:
-	RenderingServer.frame_post_draw.connect(_save_viewport_after_draw.bind(file_name), CONNECT_ONE_SHOT)
-
-func _save_viewport_after_draw(file_name: String) -> void:
-	var absolute_dir := ProjectSettings.globalize_path(EVIDENCE_DIR)
-	DirAccess.make_dir_recursive_absolute(absolute_dir)
-	var image := get_viewport().get_texture().get_image()
-	var target := absolute_dir.path_join(file_name)
-	var error := image.save_png(target)
-	if error == OK:
-		_screenshot_files.append(file_name)
-		print("Captured viewport evidence: %s (%dx%d)" % [target, image.get_width(), image.get_height()])
-	else:
-		push_error("Failed to save screenshot %s: %s" % [target, error_string(error)])
-
-func _save_trace_snapshot(file_name: String) -> void:
-	var absolute_dir := ProjectSettings.globalize_path(EVIDENCE_DIR)
-	DirAccess.make_dir_recursive_absolute(absolute_dir)
-	var output := {
-		"godot_version": Engine.get_version_info(),
-		"seed": simulation.random_seed,
-		"simulation_time_seconds": simulation.world.time_seconds,
-		"trace": simulation.world.trace.duplicate(),
-		"events": simulation.records_as_array()
-	}
-	var path := absolute_dir.path_join(file_name)
-	var file := FileAccess.open(path, FileAccess.WRITE)
-	if file != null:
-		file.store_string(JSON.stringify(output, "\t"))
-		file.close()
-
-func _finalize_and_quit() -> void:
-	_capture_screenshot("99-final-540x960.png")
-	RenderingServer.frame_post_draw.connect(_finish_after_draw, CONNECT_ONE_SHOT)
-
-func _finish_after_draw() -> void:
-	_save_runtime_report()
-	get_tree().quit()
-
-func _save_runtime_report() -> void:
-	var absolute_dir := ProjectSettings.globalize_path(EVIDENCE_DIR)
-	DirAccess.make_dir_recursive_absolute(absolute_dir)
-	var avg_fps := _fps_total / float(maxi(1, _frames))
-	var avg_simulation_ms := _simulation_cost_total_ms / float(maxi(1, _frames))
-	var summary := {
-		"godot": Engine.get_version_info(),
-		"renderer_setting": ProjectSettings.get_setting("rendering/renderer/rendering_method", "unknown"),
-		"video_adapter": RenderingServer.get_video_adapter_name(),
-		"video_adapter_vendor": RenderingServer.get_video_adapter_vendor(),
-		"viewport": {"width": get_viewport_rect().size.x, "height": get_viewport_rect().size.y},
-		"seed": simulation.random_seed,
-		"simulation_seconds": simulation.world.time_seconds,
-		"world_resets": _world_resets,
-		"actors_at_close": simulation.world.actors.size(),
-		"frames": _frames,
-		"fps": {"mean": avg_fps, "min": 0.0 if _fps_min >= 9999.0 else _fps_min, "max": _fps_max},
-		"simulation_frame_work_ms": {"mean": avg_simulation_ms, "max": _simulation_cost_max_ms},
-		"engine_static_memory_bytes": OS.get_static_memory_usage(),
-		"dropped_simulation_seconds": simulation.dropped_simulation_seconds,
-		"invariant_errors": Array(simulation.validate_invariants()),
-		"events": simulation.records_as_array(),
-		"trace": simulation.world.trace.duplicate(),
-		"screenshots": _screenshot_files.duplicate(),
-		"clean_audience_default": true,
-		"provider": "local mock only"
-	}
-	var report_file := FileAccess.open(absolute_dir.path_join("runtime-summary.json"), FileAccess.WRITE)
-	if report_file != null:
-		report_file.store_string(JSON.stringify(summary, "\t"))
-		report_file.close()
-	var trace_file := FileAccess.open(absolute_dir.path_join("decision-trace.txt"), FileAccess.WRITE)
-	if trace_file != null:
-		trace_file.store_string("\n".join(simulation.world.trace) + "\n")
-		trace_file.close()
-	print("Saved runtime evidence to %s" % absolute_dir)

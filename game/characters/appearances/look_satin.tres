@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CharacterAppearance" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/characters/character_appearance.gd" id="1"]
+[ext_resource type="PackedScene" path="res://game/characters/appearances/look_satin_art.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+appearance_key = &"look_satin"
+display_name = "Satin"
+age_label = "Adult · 26+"
+design_note = "Compact broad silhouette; sculpted curl halo, cropped moto jacket, high waist trousers, hoops and mint high-tops. Warm, outgoing club regular."
+art_scene = ExtResource("2")

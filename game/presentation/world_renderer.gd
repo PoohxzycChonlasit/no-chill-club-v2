@@ -1,7 +1,7 @@
 extends Node2D
 
 const RoomScene := preload("res://game/world/club_room.tscn")
-const CharacterViewScript := preload("res://game/characters/character_view.gd")
+const CharacterRigScene: PackedScene = preload("res://game/characters/character_rig.tscn")
 
 var simulation: ClubSimulation
 var _room: Node2D
@@ -28,7 +28,7 @@ func sync_from_world() -> void:
 		live_ids[actor.actor_id] = true
 		var view: CharacterView = _views.get(actor.actor_id) as CharacterView
 		if view == null:
-			view = CharacterViewScript.new() as CharacterView
+			view = CharacterRigScene.instantiate() as CharacterView
 			view.name = "Actor_" + actor.actor_id
 			add_child(view)
 			_views[actor.actor_id] = view

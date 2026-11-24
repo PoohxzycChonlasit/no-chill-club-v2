@@ -12,6 +12,9 @@ export_presets.cfg
 *.dylib
 Godot_v*_win64*.zip
 
+# Raw frames are intermediate inputs to compact motion videos.
+evidence/runs/*/motion_frames/
+
 # Credentials and local environment configuration.
 .env
 .env.*

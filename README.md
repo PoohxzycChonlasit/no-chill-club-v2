@@ -28,7 +28,11 @@ owner panel:
 
 The same controls are available as keyboard shortcuts while the panel is open:
 `J`, `D`, `G`, and `R`. Press **F1** again to return to the audience view.
-Press **Esc** to save a run trace and close.
+Press **Esc** to close. Gameplay does not write files.
+
+Open `game/characters/preview/character_preview.tscn` in Godot and press **F6**
+to inspect both production character looks, their shared clips, facing
+directions, speed, foot anchors, and layer guides.
 
 ## Verify
 
@@ -45,8 +49,9 @@ then the local mock JOIN → GIFT sequence) is:
 & 'F:\Tools\Godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe' --path 'F:\Projects\no-chill-club-v2' --rendering-method gl_compatibility --rendering-driver opengl3 --script 'res://tests/run_native_scenario.gd'
 ```
 
-Native runtime screenshots, trace, and timing summary are written to
-`evidence/` by the running project. The local capture utility is FFmpeg 9.0.2
+The explicit native scenario runner writes screenshots, traces, and a runtime
+summary to a new unique subdirectory of `evidence/runs/`. It does not overwrite
+existing root evidence. The local capture utility is FFmpeg 9.0.2
 at `C:\Users\POOHXYZ\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffmpeg.exe`.
 
 See [the product contract](docs/PRODUCT-CONTRACT.md),

@@ -1,4 +1,76 @@
-# CHECKPOINT — NCC-V2-001
+# CHECKPOINT — NCC-V2
+
+## Current mission: NCC-V2-003 — Character animation pipeline
+
+**Status:** bounded technical acceptance passed; stop at the owner visual
+acceptance gate. The work is committed and pushed only to
+`codex/ncc-v2-003-character-animation`. No V1 files or simulation behavior
+were changed. No provider connection or real TikTok LIVE occurred.
+
+### Acceptance ledger
+
+| Gate | Verdict | Evidence |
+| --- | --- | --- |
+| CHARACTER RESOURCE PIPELINE | PASS | Two original editable appearance scenes load through `CharacterAppearance` resources into the shared production rig; required pivots, front/side/back groups, and fixed foot origin are asserted. |
+| REUSABLE ANIMATION | PASS | Shared `club_motions.tres` drives both looks with independent players; RESET, idle, walk, four dances, cheer, transitions, and raised-arm poses are covered by runtime assertions. |
+| DIRECTION AND TRANSITIONS | PASS | Front/right/back/left mapping, mirrored left, facing groups, z-order, activity changes, and reset-before-transition are asserted and captured. |
+| ASSET PREVIEW | PASS | Isolated F6 preview selects both looks, animation, facing, speed, and anchor/layer guides using production resources. |
+| GAMEPLAY REGRESSION | PASS | `PASS: 191 native assertions across 10 bounded test groups.` Visible run completed autonomous activity → mock JOIN → GIFT → NPC reaction → host recovery; no ownership or invariant errors. |
+| OWNER VISUAL ACCEPTANCE | PENDING | Vector characters and choreography remain original prototype placeholders; owner review is the next gate. |
+| REAL LIVE | NOT ASSESSED | TikTok references were inaccessible during implementation; no provider connection was made. |
+
+### Verification and runtime evidence
+
+Pinned engine: Godot `4.7.2-stable (official)`, build hash
+`ed1daf0bf001b61586d9930840f2f1394092c079`, Compatibility renderer. Executable:
+`F:\Tools\Godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe`.
+
+Commands run:
+
+```powershell
+$godot = 'F:\Tools\Godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe'
+$project = 'F:\Projects\no-chill-club-v2'
+& $godot --headless --path $project --script 'res://tests/run_headless.gd'
+& $godot --headless --path $project --editor --quit
+& $godot --path $project --rendering-method gl_compatibility --rendering-driver opengl3 --script 'res://tests/run_native_scenario.gd'
+```
+
+Both commands exited successfully. The visible run used the native
+`Godot_v4.7.2-stable_win64.exe` process, six NPCs and one mock viewer, for
+1,152 sampled frames / 10.3 simulated seconds. Frame interval mean/p50/p95/max
+was 16.668/16.667/16.760/43.242 ms; dropped simulation seconds: 0; invariant
+errors: 0; Godot static memory at close: 40,728,888 bytes. Over 113 process
+samples at 250 ms, the game process working set averaged 190.11 MiB (203.93
+MiB maximum) and private bytes averaged 180.88 MiB (196.66 MiB maximum).
+These are measurements from one short seven-actor run, not a capacity claim.
+
+The FFmpeg 9.0.2 output is H.264, 540 × 960, 15 fps, 96 frames, 6.4 seconds,
+122,857 bytes. Original motion frames are retained locally as ignored runner
+inputs; the compact video and screenshots are the review artifacts.
+
+Evidence from the accepted run:
+`evidence/runs/ncc-v2-003_20261124%20184753_19520/`
+
+- [Acceptance result](evidence/runs/ncc-v2-003_20261124%20184753_19520/acceptance-result.json)
+- [Autonomous room](evidence/runs/ncc-v2-003_20261124%20184753_19520/autonomous-portrait.png), [mock Gift reaction](evidence/runs/ncc-v2-003_20261124%20184753_19520/mock-gift-reaction.png), and [post-interaction room](evidence/runs/ncc-v2-003_20261124%20184753_19520/room-after-interaction.png)
+- [Both appearances](evidence/runs/ncc-v2-003_20261124%20184753_19520/character-contact-sheet-front.png), [front](evidence/runs/ncc-v2-003_20261124%20184753_19520/direction-front.png), [right](evidence/runs/ncc-v2-003_20261124%20184753_19520/direction-right.png), [back](evidence/runs/ncc-v2-003_20261124%20184753_19520/direction-back.png), [left](evidence/runs/ncc-v2-003_20261124%20184753_19520/direction-left.png), and anchor/layer guides for [Satin](evidence/runs/ncc-v2-003_20261124%20184753_19520/rig-guides-satin.png) and [Cobalt](evidence/runs/ncc-v2-003_20261124%20184753_19520/rig-guides-cobalt.png)
+- [Compact motion showcase](evidence/runs/ncc-v2-003_20261124%20184753_19520/motion-showcase.mp4), [native scenario check](evidence/runs/ncc-v2-003_20261124%20184753_19520/native-scenario-check.json), [runtime summary](evidence/runs/ncc-v2-003_20261124%20184753_19520/runtime-summary.json), and [process memory samples](evidence/runs/ncc-v2-003_20261124%20184753_19520/process-memory-samples.json)
+
+### Scope and next gate
+
+The accessible Sims mobile reference informed only high-level readability and
+customization. The three owner-supplied TikTok pages could not be viewed, so
+the work makes no claim to reproduce their specific movement or current
+virality. The left view mirrors the authored side profile. Both are documented
+prototype art decisions for owner review.
+
+**Next owner decision:** review the captured appearance sheet, directions, and
+motion showcase; provide visual or choreography feedback before any art
+polishing mission.
+
+---
+
+## Historical receipt: NCC-V2-001
 
 ## Mission state
 
