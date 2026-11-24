@@ -1,0 +1,5 @@
+Command: & 'F:\Tools\Godot\4.7.2\Godot_v4.7.2-stable_win64_console.exe' --headless --path 'F:\Projects\no-chill-club-v2' --script 'res://tests/run_headless.gd'
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: 83 native assertions across 9 bounded test groups.
+Exit code: 0

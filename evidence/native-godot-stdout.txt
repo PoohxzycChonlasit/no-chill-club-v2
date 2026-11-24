@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.14 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060
+
+NCC-V2 runtime: Godot 4.7.2-stable (official) | Compatibility renderer | seed 47472
+Captured viewport evidence: F:/Projects/no-chill-club-v2/evidence/01-autonomous-social-sequence-540x960.png (540x960)
+Captured viewport evidence: F:/Projects/no-chill-club-v2/evidence/02-mock-gift-reaction-540x960.png (540x960)
+PASS: native autonomous -> JOIN -> GIFT -> NPC reaction -> recovery.
+Captured viewport evidence: F:/Projects/no-chill-club-v2/evidence/99-final-540x960.png (540x960)
+Saved runtime evidence to F:/Projects/no-chill-club-v2/evidence

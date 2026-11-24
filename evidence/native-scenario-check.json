@@ -1,0 +1,15 @@
+{
+	"autonomous_before_viewer_input": true,
+	"errors": [],
+	"gift_accepted": true,
+	"gift_command": "mock-local-0002",
+	"gift_completed": true,
+	"gift_target": "host_nia",
+	"host_recovered": true,
+	"join_accepted": true,
+	"join_command": "mock-local-0001",
+	"npc_reacted": true,
+	"ownership_errors": [],
+	"scenario": "autonomous social sequence, then reset, JOIN, GIFT, reaction, recovery",
+	"viewer_identity": "viewer:local-001"
+}

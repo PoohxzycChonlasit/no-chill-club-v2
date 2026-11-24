@@ -1,0 +1,10 @@
+{
+  "actors": [
+    {"id": "npc_aya", "name": "Aya", "appearance": "look_satin", "personality": "showstopper", "position": [154, 394], "energy": 94.0},
+    {"id": "npc_juno", "name": "Juno", "appearance": "look_cobalt", "personality": "observer", "position": [211, 401], "energy": 82.0},
+    {"id": "npc_luca", "name": "Luca", "appearance": "look_satin", "personality": "thirsty", "position": [282, 248], "energy": 52.0},
+    {"id": "npc_sana", "name": "Sana", "appearance": "look_cobalt", "personality": "socialite", "position": [132, 425], "energy": 71.0},
+    {"id": "npc_miles", "name": "Miles", "appearance": "look_satin", "personality": "groover", "position": [227, 428], "energy": 88.0},
+    {"id": "host_nia", "name": "Nia · Host", "appearance": "look_cobalt", "personality": "host", "position": [266, 263], "energy": 78.0, "gift_target": true}
+  ]
+}

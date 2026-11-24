@@ -1,0 +1,45 @@
+# Godot generated editor/import cache and export artifacts.
+.godot/
+.export/
+export.cfg
+export_presets.cfg
+*.pck
+
+# Engine binaries and downloaded engine archives.
+*.exe
+*.dll
+*.so
+*.dylib
+Godot_v*_win64*.zip
+
+# Credentials and local environment configuration.
+.env
+.env.*
+!.env.example
+*.local
+credentials/
+credentials.*
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Machine-specific editor and operating-system files.
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files and crash dumps.
+*.tmp
+*.temp
+*.bak
+*~
+*.swp
+*.swo
+*.log
+*.dmp
+
+# Keep Godot resource identity and import sidecars (.uid and .import) tracked.

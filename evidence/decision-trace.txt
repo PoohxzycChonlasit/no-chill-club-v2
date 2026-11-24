@@ -1,0 +1,25 @@
+World reset with seed 47472; 6 stable NPC identities loaded.
+[000.10] queued JOIN from viewer:local-001 targeting (none)
+[000.20] JOIN admitted: JOIN admitted; stable viewer mapped to viewer_guest_001
+[000.30] Aya chose dance [24.3]: dance affinity 0.98 with energy 94; stage spot is open
+[000.40] queued GIFT from viewer:local-001 targeting host_nia
+[000.50] GIFT admitted: Gift admitted for Nia · Host; performance will start after safe arrival
+[000.60] Juno chose social [21.5]: social preference 0.84 with 3 nearby people
+[000.90] Luca chose bar [22.5]: refresh preference 0.98 and energy need 48
+[001.20] Sana chose social [23.0]: social preference 0.96 with 3 nearby people
+[001.40] Nia · Host started gift performance (Mock action from viewer:local-001 travelling to gift performance).
+[001.50] Miles chose join dance [26.1]: nearby performer Nia · Host at 144 px; rhythm affinity 0.40
+[001.90] Aya started dance (Travelling to dance after decision: dance affinity 0.98 with energy 94; stage spot is open; fallback skipped cheer: no nearby performance to react to).
+[002.00] Luca started bar (Travelling to bar after decision: refresh preference 0.98 and energy need 48; fallback skipped cheer: no nearby performance to react to).
+[002.70] Juno started social (Travelling to social after decision: social preference 0.84 with 3 nearby people; fallback skipped cheer: no nearby performance to react to).
+[003.50] Miles started join dance (Travelling to join dance after decision: nearby performer Nia · Host at 144 px; rhythm affinity 0.40).
+[004.00] Sana started social (Travelling to social after decision: social preference 0.96 with 3 nearby people; fallback skipped cheer: no nearby performance to react to).
+[006.30] Juno completed social naturally.
+[007.00] Luca completed bar naturally.
+[007.80] Juno chose cheer [35.1]: reactivity 0.96 noticed Nia · Host at 113 px
+[008.00] Sana completed social naturally.
+[008.30] Luca chose cheer [22.6]: reactivity 0.40 noticed Nia · Host at 99 px
+[008.90] Juno started cheer (Travelling to cheer after decision: reactivity 0.96 noticed Nia · Host at 113 px).
+[009.30] Miles completed join dance naturally.
+[009.30] Sana chose cheer [30.7]: reactivity 0.78 noticed Nia · Host at 114 px
+[009.40] Nia · Host completed gift performance naturally.

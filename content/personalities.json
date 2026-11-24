@@ -1,0 +1,10 @@
+{
+  "personalities": {
+    "showstopper": {"dance": 0.98, "social": 0.22, "drink": 0.18, "reactivity": 0.72},
+    "observer": {"dance": 0.48, "social": 0.84, "drink": 0.26, "reactivity": 0.96},
+    "socialite": {"dance": 0.32, "social": 0.96, "drink": 0.22, "reactivity": 0.78},
+    "thirsty": {"dance": 0.14, "social": 0.32, "drink": 0.98, "reactivity": 0.40},
+    "groover": {"dance": 0.40, "social": 0.55, "drink": 0.40, "reactivity": 0.62},
+    "host": {"dance": 0.26, "social": 0.72, "drink": 0.38, "reactivity": 0.82}
+  }
+}
