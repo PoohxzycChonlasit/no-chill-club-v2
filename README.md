@@ -4,6 +4,8 @@ A small portrait nightclub simulation prototype. Six autonomous NPCs make
 contextual activity choices in one modular room. A local mock viewer can join,
 send a dance command, and gift a host performance. There is no TikTok connection.
 
+**Status:** The local Godot prototype passed bounded technical checks recorded in [CHECKPOINT.md](CHECKPOINT.md). Owner visual acceptance is pending; real TikTok LIVE and 100-actor performance have not been assessed.
+
 ## Run
 
 Pinned engine: Godot 4.7.2 Stable Standard, Windows x86_64.
